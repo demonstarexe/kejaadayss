@@ -129,7 +129,7 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
     const [board, setBoard] = useState(Array(9).fill(null));
     const [isUserTurn, setIsUserTurn] = useState(true);
     const [winner, setWinner] = useState<string | null>(null);
-    const [message, setMessage] = useState("Let's play a little game...");
+    const [message, setMessage] = useState("Ini Kakak Ren, main sebentar sama aku yuk!");
 
     const checkWinner = useCallback((squares: (string | null)[]) => {
         const lines = [
@@ -185,10 +185,10 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
 
     useEffect(() => {
         if (winner === 'X') {
-            setMessage("Kamu Memenangkan");
+            setMessage("Yipiii kamuu menang bub");
             setTimeout(() => onComplete(), 3500); // Increased timeout to wait for staggered animation
         } else if (winner === 'O' || winner === 'draw') {
-            setMessage(winner === 'draw' ? "Seri! Coba lagi yaa ❤️" : "Hampir! Sekali lagi...");
+            setMessage(winner === 'draw' ? "Seri! Coba lagi yaa adikk❤️" : "Hampir! Sekali lagi...");
             setTimeout(() => {
                 setBoard(Array(9).fill(null));
                 setWinner(null);
@@ -205,7 +205,7 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
             className="flex flex-col items-center justify-center space-y-10 relative z-10"
         >
             <h2 className="text-4xl font-playfair text-white text-center drop-shadow-lg max-w-xs whitespace-pre-line leading-tight">
-                {winner === 'X' ? "Kamu Memenangkan" : message}
+                {winner === 'X' ? "Yipiii kamuu menang bub" : message}
             </h2>
             <div className="grid grid-cols-3 gap-3 p-4 bg-white/5 backdrop-blur-md rounded-3xl border border-white/10 shadow-2xl">
                 {board.map((square, i) => (
@@ -229,7 +229,7 @@ const TicTacToeStep = ({ onComplete }: { onComplete: () => void }) => {
                                 </motion.div>
                             ) : square === 'O' ? (
                                 <motion.div key="o" initial={{ scale: 0 }} animate={{ scale: 1 }}>
-                                    <Circle className="w-12 h-12 text-pink-300 opacity-50" />
+                                    <Circle className="w-12 h-12 text-purple-300 opacity-50" />
                                 </motion.div>
                             ) : null}
                         </AnimatePresence>
@@ -330,7 +330,7 @@ const LoveMeterStep = ({ onComplete }: { onComplete: () => void }) => {
             {/* Progress Bar for consistency */}
             <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden border border-white/5">
                 <motion.div
-                    className="h-full bg-gradient-to-r from-red-500 to-pink-500"
+                    className="h-full bg-gradient-to-r from-red-500 to-violet-500"
                     animate={{ width: `${progress}%` }}
                 />
             </div>
@@ -340,7 +340,7 @@ const LoveMeterStep = ({ onComplete }: { onComplete: () => void }) => {
 
 // --- Step 4: Typewriter ---
 const TypewriterStep = ({ onComplete }: { onComplete: () => void }) => {
-    const text = "Happy Valentine!!!!";
+    const text = "Selamat Ulang Tahunnn!!!!";
     const [displayedText, setDisplayedText] = useState("");
     const [isDeleting, setIsDeleting] = useState(false);
 
@@ -409,7 +409,7 @@ export default function InteractionFlow({ onFlowComplete }: { onFlowComplete: ()
 
             {/* Corner Glows */}
             <div className="absolute -top-24 -left-24 w-96 h-96 bg-red-900/20 blur-[100px] rounded-full" />
-            <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-pink-900/20 blur-[100px] rounded-full" />
+            <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-violet-900/20 blur-[100px] rounded-full" />
         </div>
     );
 }
